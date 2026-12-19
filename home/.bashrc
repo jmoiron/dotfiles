@@ -83,7 +83,7 @@ fi
 # PS1='${debian_chroot:+($debian_chroot)}\[\033[01;33m\]\t\[\033[00m\] \[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 
 GIT_PS1_SHOWDIRTYSTATE=true
-export PS1='${debian_chroot:+($debian_chroot)}\[\033[01;33m\]\t\[\033[00m\] \[\033[01;32m\]\u@sanji\[\033[00m\]:\[\033[01;34m\]$(pctilde $(pwd))\[\033[00m\]\[\033[01;35m\]$(__git_ps1 " (%s)")\[\033[00m\]\$ '
+export PS1='${debian_chroot:+($debian_chroot)}\[\033[01;33m\]\t\[\033[00m\] \[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]$(pctilde $(pwd))\[\033[00m\]\[\033[01;35m\]$(__git_ps1 " (%s)")\[\033[00m\]\$ '
 
 
 
@@ -125,12 +125,12 @@ if [ -n "$(which brew)" ]; then
             source "$i"
         done
     fi
-else
-    if [ -d ~/.bash_completion.d ]; then
-        for i in ~/.bash_completion.d/*; do
-            source $i
-        done
-    fi
+fi
+
+if [ -d ~/.bash_completion.d ]; then
+    for i in ~/.bash_completion.d/*; do
+        source $i
+    done
 fi
 
 # git junk
@@ -172,24 +172,6 @@ function ssh_export {
 
 export EDITOR=vim
 
-# virtualenv & python setup
-export WORKON_HOME=$HOME/.ve
-export VIRTUALENVWRAPPER_HOOK_DIR="$WORKON_HOME"
-export VIRTUALENVWRAPPER_LOG_DIR="$WORKON_HOME"
-if [ -f /usr/local/bin/virtualenvwrapper.sh ]; then
-    source /usr/local/bin/virtualenvwrapper.sh
-fi
-export PIP_RESPECT_VIRTUALENV=true
-
-if [ -d $HOME/.pythonbrew ]; then
-    source $HOME/.pythonbrew/etc/bashrc
-fi
-
-
-# colorize diff aliases for hg and svn
-alias hgcd="hg diff |pygmentize -ldiff"
-alias svncd="svn diff |pygmentize -ldiff"
-
 # miscellaneous rubbish
 export NODE_PATH="/usr/local/lib/node"
 export BLOCKSIZE=1024
@@ -210,9 +192,9 @@ cmup() {
 }
 
 update-tools() {
-    go get -u github.com/cespare/reflex
-    go get -u github.com/monochromegane/the_platinum_searcher/cmd/pt
-    go get -u github.com/junegunn/fzf
+    go install github.com/cespare/reflex@latest
+    go install github.com/monochromegane/the_platinum_searcher/cmd/pt@latest
+    go install github.com/junegunn/fzf@latest
 }
 
 if [ -f ~/.bash_aliases ]; then
@@ -234,8 +216,15 @@ pathclean() {
     export PATH="$(printf "%s" "${PATH}" | /usr/bin/awk -v RS=: -v ORS=: '!($0 in a) {a[$0]; print}')"
 }
 
-eval "$(gimme 1.20.5)"
+if [ -f ~/.gimme/envs/go1.27.5.env ]; then
+    source ~/.gimme/envs/go1.27.5.env
+else
+    eval "$(gimme 1.27.5)"
+fi
 export PATH=$GOPATH/bin:$PATH
+nvm use node
 pathclean
 
 
+
+. "$HOME/.cargo/env"

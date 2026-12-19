@@ -1,9 +1,11 @@
 # OSX only bashrc
 
+# cannot use brew --prefix when it's not in the path
+export PATH="/opt/homebrew/bin:$PATH"
+
 # export PATH="/usr/local/Cellar/python/2.7.1/bin:$PATH"
 # export PATH="/usr/local/share/python/:$PATH"
 export PATH="$PATH:/usr/local/sbin:/usr/local/bin"
-export PATH="`brew --prefix`/bin:$PATH"
 
 if [ -n "$(which gdircolors)" ]; then
     eval "`gdircolors -b $DIR_COLORS`"
@@ -30,8 +32,11 @@ export PATH="/usr/local/opt/gnu-which/libexec/gnubin:$PATH"
 
 
 # google-cloud-sdk brew caveat
-source "/usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/path.bash.inc"
-source "/usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.bash.inc"
+#source "/usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/path.bash.inc"
+#source "/usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.bash.inc"
 
 export FZF_DEFAULT_COMMAND='fd --type f'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+[[ -r "/opt/homebrew/share/bash-completion/bash_completion" ]] && . "/opt/homebrew/share/bash-completion/bash_completion"
+[[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"

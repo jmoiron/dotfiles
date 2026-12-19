@@ -4,4 +4,4 @@ if [ "$OS" = "OSX" ]; then
 fi
 
 
-export PATH="$HOME/.cargo/bin:$PATH"
+. "$HOME/.cargo/env"
