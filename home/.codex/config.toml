@@ -1,0 +1,11 @@
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
+
+[tui]
+status_line = ["model-with-reasoning", "current-dir", "model", "reasoning", "context-remaining", "five-hour-limit", "weekly-limit", "fast-mode"]
+status_line_use_colors = true
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+gpt-6-astra = 1
+"gpt-6.1-sol" = 4
